@@ -8,14 +8,17 @@
 
 # QLMarkdown
 
+> **Fork note:** This fork turns the app into a standalone Markdown viewer for macOS. Launch it to get a viewer window; open a `.md` file via `File > Open…`, drag & drop, `Open With`, or Finder. The viewer renders documents through the existing cmark-gfm/extensions pipeline (tables, math, mermaid, syntax highlighting, table of contents, live reload, find bar, appearance switching, export to HTML and printing).
+>
+> The original Quick Look extension, Shortcut extension and command-line converter remain in the project.
+
 QLMarkdown is a Mac OS application that provides:
+- a standalone Markdown viewer app window
 - a Quick Look extension for viewing Markdown files
 - an experimental Shortcut extension for converting Markdown files to HTML
 - a command-line executable for converting Markdown files to HTML
-- a graphical interface for configuring Quick Look preview display settings. 
+- a graphical interface for configuring preview display settings.
 
-> **This application is not intended to be used as a standalone markdown file editor or viewer.**
->
 > **Please note that this software is provided "as is", without any warranty of any kind.**
 
 If you like this application and find it useful, [__buy me a coffee__](https://www.buymeacoffee.com/sbarex)!

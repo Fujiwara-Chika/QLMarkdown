@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UniformTypeIdentifiers
 import OSLog
 import Compression
 
@@ -123,6 +124,33 @@ class Settings: Codable {
     
     /// Shared App Groups name.
     static let appGroup = "group.org.sbarex.qlmarkdown"
+    
+    /// Content types accepted by the viewer's open and export panels.
+    static let markdownContentTypes: [UTType] = {
+        var types: [UTType] = []
+        for ext in ["md", "markdown", "mdown", "mkd", "rmd", "qmd"] {
+            if let t = UTType(filenameExtension: ext) {
+                types.append(t)
+            }
+        }
+        if let md = UTType("net.daringfireball.markdown") {
+            types.append(md)
+        }
+        return types
+    }()
+    
+    /// Whether the URL names a document the viewer can render.
+    static func isMarkdownFile(_ url: URL) -> Bool {
+        let ext = url.pathExtension.lowercased()
+        if ext == "textbundle" {
+            return true
+        }
+        let supported: Set<String> = [
+            "md", "markdown", "mdown", "mkd", "mkdn", "mdwn", "mdtxt", "mdtext",
+            "rmd", "qmd", "apib", "mermaid"
+        ]
+        return supported.contains(ext)
+    }
     
     /// Shared instance of the Settings.
     static let shared = {
@@ -337,7 +365,7 @@ class Settings: Codable {
     var alertExtension: Bool = false
     var mentionExtension: Bool = false
     var headsExtension: Bool = true
-    var tableOfContentsOption: Bool = false
+    var tableOfContentsOption: Bool = true
     var highlightExtension: Bool = false
     var inlineImageExtension: Bool = true
     var mathExtension: JSExtension = .link
