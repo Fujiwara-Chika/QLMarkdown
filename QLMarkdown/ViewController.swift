@@ -728,7 +728,7 @@ class ViewController: NSViewController {
     }
     
     @IBAction func handleMathPopup(_ sender: NSPopUpButton) {
-        handleJSExtensionPopup(sender, extension: &self.mathExtension, extensionEmbedded: &self.mathExtensionEmbed,)
+        handleJSExtensionPopup(sender, extension: &self.mathExtension, extensionEmbedded: &self.mathExtensionEmbed)
     }
     
     func updateMathPopup() {
@@ -777,11 +777,7 @@ class ViewController: NSViewController {
         panel.canChooseDirectories = false
         panel.canCreateDirectories = false
         panel.allowsMultipleSelection = false
-        if #available(macOS 27, *) {
-            panel.allowedContentTypes = [.markdown]
-        } else {
-            panel.allowedContentTypes = [UTType(filenameExtension: "md") ?? .data]
-        }
+        panel.allowedContentTypes = Settings.markdownContentTypes
         panel.message = NSLocalizedString("Select a Markdown file to preview", comment: "")
         
         let result = panel.runModal()
@@ -798,11 +794,7 @@ class ViewController: NSViewController {
         savePanel.canCreateDirectories = true
         savePanel.showsTagField = false
         var types: [UTType] = []
-        if #available(macOS 27, *) {
-            types.append(.markdown)
-        } else {
-            types.append(UTType(filenameExtension: "md") ?? .data)
-        }
+        types.append(contentsOf: Settings.markdownContentTypes)
         if let t = UTType(filenameExtension: "rmd") {
             types.append(t)
         }
@@ -1293,30 +1285,7 @@ document.addEventListener('scroll', function(e) {
     
     override func viewDidAppear() {
         super.viewDidAppear()
-        
-        guard firstView else {
-            return
-        }
-        firstView = true;
-        
-        guard !UserDefaults.standard.bool(forKey: "qlmarkdown-suppress-editor-warning") else {
-            return
-        }
-        
-        let alert = NSAlert()
-        
-        alert.alertStyle = .warning
-        alert.showsSuppressionButton = true
-        alert.messageText = NSLocalizedString("QLMarkdown Preferences", comment: "")
-        alert.informativeText = NSLocalizedString("This application is not intended to be a Markdown editor, but the interface for customising the Quick Look preview.", comment: "")
-        alert.suppressionButton?.title = NSLocalizedString("Do not show this warning again", comment: "")
-        
-        alert.addButton(withTitle: NSLocalizedString("OK", comment: "OK button")).keyEquivalent = "\r"
-        alert.runModal()
-        
-        if let suppressionButton = alert.suppressionButton, suppressionButton.state == .on {
-            UserDefaults.standard.set(true, forKey: "qlmarkdown-suppress-editor-warning")
-        }
+        firstView = true
     }
     
     

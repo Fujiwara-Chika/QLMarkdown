@@ -207,6 +207,7 @@ extension Settings {
         
         defaults.synchronize()
         
+        NotificationCenter.default.post(name: Notification.Name("org.sbarex.qlmarkdown-settings-saved-locally"), object: nil)
         DistributedNotificationCenter.default().post(name: .QLMarkdownSettingsUpdated, object: nil)
         
         return true
