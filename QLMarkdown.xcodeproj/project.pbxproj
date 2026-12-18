@@ -16,6 +16,7 @@
 		830277F42C60B3B40066EBCC /* icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 83CF71D82C60ADA60066A195 /* icon.png */; };
 		830277F52C60B3E20066EBCC /* default.css in Resources */ = {isa = PBXBuildFile; fileRef = 83598F22258263C0004664D3 /* default.css */; };
 		830277F72C60E48F0066EBCC /* icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 83CF71D82C60ADA60066A195 /* icon.png */; };
+		AA0000000000000000000302 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000301 /* AppIcon.icns */; };
 		830B5B3C272D68E500378FFE /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 830B5B3B272D68E500378FFE /* SwiftSoup */; };
 		830B5B3E272D68F700378FFE /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 830B5B3D272D68F700378FFE /* SwiftSoup */; };
 		830B5B40272D68FB00378FFE /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 830B5B3F272D68FB00378FFE /* SwiftSoup */; };
@@ -684,6 +685,7 @@
 		83C44B3C259A70EE004C1367 /* string_utils.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = string_utils.cpp; sourceTree = "<group>"; };
 		83C44B3D259A70EE004C1367 /* string_utils.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = string_utils.hpp; sourceTree = "<group>"; };
 		83CF302C306D3E8400DC36E5 /* icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; name = icon.icon; path = ../assets/icon.icon; sourceTree = "<group>"; };
+		AA0000000000000000000301 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
 		83CF3046306D4B8D00DC36E5 /* icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = icon.icon; sourceTree = "<group>"; };
 		83CF71C72C5FCD780066A195 /* highlight.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = highlight.h; sourceTree = "<group>"; };
 		83CF71C82C5FCD780066A195 /* highlight.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = highlight.c; sourceTree = "<group>"; };
@@ -1012,6 +1014,7 @@
 			isa = PBXGroup;
 			children = (
 				83CF302C306D3E8400DC36E5 /* icon.icon */,
+				AA0000000000000000000301 /* AppIcon.icns */,
 				83598E6D2581880A004664D3 /* Info.plist */,
 				83598E682581880A004664D3 /* Assets.xcassets */,
 				83598E6E2581880A004664D3 /* QLMarkdown.entitlements */,
@@ -1437,6 +1440,7 @@
 				83598E6C2581880A004664D3 /* Main.storyboard in Resources */,
 				83E7FEF1258FBF37003ECF9B /* highlight in Resources */,
 				83CF302D306D3E8400DC36E5 /* icon.icon in Resources */,
+				AA0000000000000000000302 /* AppIcon.icns in Resources */,
 				830277F52C60B3E20066EBCC /* default.css in Resources */,
 				83425365305D20A000BC2C68 /* mermaid.min.js.gz in Resources */,
 				837F97D6271EA12A009F4605 /* qlmarkdown_cli in Resources */,
