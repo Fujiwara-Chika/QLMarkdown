@@ -1059,7 +1059,6 @@ MathJax = {
         let body: Element = doc.body()!
         
         var items = ""
-        var included = 0
         var used: [String: Int] = [:]
         
         // Seleziona tutti gli h1, h2, h3, h4, h5, h6
@@ -1110,10 +1109,9 @@ MathJax = {
             
             let tooltip = text.replacingOccurrences(of: "\"", with: "&quot;")
             items += "<li class='toc-l\(level)'><a href='#\(slug)' title=\"\(tooltip)\">\(text)</a></li>\n"
-            included += 1
         }
         
-        guard included >= 2 else {
+        guard !items.isEmpty else {
             return nil
         }
         

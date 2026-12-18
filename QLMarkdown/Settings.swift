@@ -365,7 +365,7 @@ class Settings: Codable {
     var alertExtension: Bool = false
     var mentionExtension: Bool = false
     var headsExtension: Bool = true
-    var tableOfContentsOption: Bool = true
+    var tableOfContentsOption: Bool = false
     var highlightExtension: Bool = false
     var inlineImageExtension: Bool = true
     var mathExtension: JSExtension = .link

@@ -40,8 +40,13 @@ final class ViewerViewController: NSViewController, WKNavigationDelegate, WKUIDe
     private var lastHTML: String?
     private var pendingScrollRestore: CGFloat?
 
+    /// Viewer-only sidebar preference. Kept separate from `Settings.tableOfContentsOption`
+    /// so the original Quick Look extension defaults and behavior remain unchanged.
     private var showsTOC: Bool {
-        return Settings.shared.tableOfContentsOption
+        if let value = UserDefaults.standard.object(forKey: "viewer-shows-toc") as? Bool {
+            return value
+        }
+        return true
     }
 
     private var fileSource: DispatchSourceFileSystemObject?
@@ -223,6 +228,7 @@ final class ViewerViewController: NSViewController, WKNavigationDelegate, WKUIDe
     private func makeRenderSettings() -> Settings {
         let settings = Settings()
         settings.update(from: Settings.shared)
+        settings.tableOfContentsOption = showsTOC
         settings.about = false
         return settings
     }
@@ -396,8 +402,8 @@ final class ViewerViewController: NSViewController, WKNavigationDelegate, WKUIDe
 
     @IBAction func toggleTOC(_ sender: Any?) {
         guard fileURL != nil else { return }
-        Settings.shared.tableOfContentsOption.toggle()
-        (NSApp.delegate as? AppDelegate)?.saveSettingsAndNotify()
+        UserDefaults.standard.set(!showsTOC, forKey: "viewer-shows-toc")
+        reloadDocument(preserveScroll: true)
     }
 
     @IBAction func revealInFinder(_ sender: Any?) {
