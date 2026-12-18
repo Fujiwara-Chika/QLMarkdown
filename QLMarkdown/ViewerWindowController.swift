@@ -19,7 +19,6 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate, NSTool
     }
 
     private var viewerViewController: ViewerViewController!
-    private var appearanceItem: NSToolbarItem?
     private var sidebarItem: NSToolbarItem?
     private var reloadItem: NSToolbarItem?
 
@@ -40,7 +39,7 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate, NSTool
         window.title = NSLocalizedString("Markdown Viewer", comment: "Viewer window title")
         window.minSize = NSSize(width: 520, height: 360)
         window.titleVisibility = .visible
-        window.toolbarStyle = .unified
+        window.toolbarStyle = .expanded
         window.tabbingMode = .automatic
         window.isRestorable = false
         window.setFrameAutosaveName("QLMarkdownViewerWindow")
@@ -69,10 +68,10 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate, NSTool
 
     func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
         return [
-            ToolbarID.open,
             ToolbarID.toggleSidebar,
-            ToolbarID.reload,
+            ToolbarID.open,
             ToolbarID.flexibleSpace,
+            ToolbarID.reload,
             ToolbarID.appearance,
             ToolbarID.settings,
         ]
@@ -83,37 +82,46 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate, NSTool
     }
 
     func toolbar(_ toolbar: NSToolbar, itemForItemIdentifier itemIdentifier: NSToolbarItem.Identifier, willBeInsertedIntoToolbar flag: Bool) -> NSToolbarItem? {
+        if itemIdentifier == .flexibleSpace {
+            return nil
+        }
         let item = NSToolbarItem(itemIdentifier: itemIdentifier)
         item.target = self
+        item.isBordered = true
+
+        func symbol(_ name: String, description: String) -> NSImage? {
+            let configuration = NSImage.SymbolConfiguration(pointSize: 16, weight: .regular)
+            return NSImage(systemSymbolName: name, accessibilityDescription: description)?
+                .withSymbolConfiguration(configuration)
+        }
 
         switch itemIdentifier {
         case ToolbarID.open:
             item.label = NSLocalizedString("Open", comment: "")
             item.toolTip = NSLocalizedString("Open a Markdown file", comment: "")
-            item.image = NSImage(systemSymbolName: "folder", accessibilityDescription: item.label)
+            item.image = symbol("folder", description: item.label)
             item.action = #selector(openDocument(_:))
         case ToolbarID.toggleSidebar:
             item.label = NSLocalizedString("Contents", comment: "")
             item.toolTip = NSLocalizedString("Show or hide the table of contents", comment: "")
-            item.image = NSImage(systemSymbolName: "sidebar.left", accessibilityDescription: item.label)
+            item.image = symbol("sidebar.left", description: item.label)
             item.action = #selector(toggleTOC(_:))
             sidebarItem = item
         case ToolbarID.reload:
             item.label = NSLocalizedString("Reload", comment: "")
             item.toolTip = NSLocalizedString("Reload the document", comment: "")
-            item.image = NSImage(systemSymbolName: "arrow.clockwise", accessibilityDescription: item.label)
+            item.image = symbol("arrow.clockwise", description: item.label)
             item.action = #selector(reloadMarkdown(_:))
             reloadItem = item
         case ToolbarID.appearance:
             item.label = NSLocalizedString("Appearance", comment: "")
             item.toolTip = NSLocalizedString("Toggle light/dark appearance", comment: "")
-            item.image = NSImage(systemSymbolName: "circle.lefthalf.filled", accessibilityDescription: item.label)
+            item.image = symbol("circle.lefthalf.filled", description: item.label)
             item.action = #selector(toggleAppearance(_:))
-            appearanceItem = item
         case ToolbarID.settings:
             item.label = NSLocalizedString("Settings", comment: "")
             item.toolTip = NSLocalizedString("Open rendering settings", comment: "")
-            item.image = NSImage(systemSymbolName: "gearshape", accessibilityDescription: item.label)
+            item.image = symbol("gearshape", description: item.label)
             item.action = #selector(showPreferences(_:))
         default:
             return nil
@@ -134,24 +142,7 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate, NSTool
         let hasDocument = documentURL != nil
         sidebarItem?.isEnabled = hasDocument
         reloadItem?.isEnabled = hasDocument
-        let dark = isDarkAppearanceEffective()
-        appearanceItem?.image = NSImage(
-            systemSymbolName: dark ? "sun.max" : "moon",
-            accessibilityDescription: NSLocalizedString("Appearance", comment: "")
-        )
         window?.toolbar?.validateVisibleItems()
-    }
-
-    private func isDarkAppearanceEffective() -> Bool {
-        switch Settings.shared.appearance {
-        case .dark:
-            return true
-        case .light:
-            return false
-        case .undefined:
-            let appearance = window?.effectiveAppearance ?? NSApp.effectiveAppearance
-            return appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-        }
     }
 
     // MARK: - Action forwarding
